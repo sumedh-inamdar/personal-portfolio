@@ -10,6 +10,7 @@ import { initializeApp } from 'firebase/app';
 import { getFirestore } from 'firebase/firestore';
 import { getFirebaseConfig } from '../firebase-config';
 import { getAnalytics } from 'firebase/analytics';
+import { initializeAppCheck, ReCaptchaV3Provider } from 'firebase/app-check';
 
 export default function App() {
   return (
@@ -28,5 +29,11 @@ export default function App() {
 
 const firebaseAppConfig = getFirebaseConfig();
 const app = initializeApp(firebaseAppConfig);
+
+initializeAppCheck(app, {
+  provider: new ReCaptchaV3Provider('6LfuajssAAAAAKjKDaGXN-lizm6Dbo6L6n4sH0IH'),
+  isTokenAutoRefreshEnabled: true
+});
+
 export const db = getFirestore(app);
 export const analytics = getAnalytics(app);
