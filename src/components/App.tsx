@@ -30,6 +30,12 @@ export default function App() {
 const firebaseAppConfig = getFirebaseConfig();
 const app = initializeApp(firebaseAppConfig);
 
+// Enable debug mode for local development - REMOVE before deploying to production!
+if (typeof window !== 'undefined' && window.location.hostname === 'localhost') {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  (window as any).FIREBASE_APPCHECK_DEBUG_TOKEN = true;
+}
+
 initializeAppCheck(app, {
   provider: new ReCaptchaV3Provider('6LfuajssAAAAAKjKDaGXN-lizm6Dbo6L6n4sH0IH'),
   isTokenAutoRefreshEnabled: true

@@ -15,14 +15,39 @@ export default function Contact() {
   async function formSubmit(event: SyntheticEvent) {
     event.preventDefault();
 
+    const name = (document.querySelector('#fullName') as HTMLInputElement)
+      .value;
+    const email = (document.querySelector('#userEmail') as HTMLInputElement)
+      .value;
+    const userMessage = (
+      document.querySelector('#userMessage') as HTMLTextAreaElement
+    ).value;
+    const timestamp = new Date().toString();
+
     try {
+      // Save to contactSubmissions and trigger email notification
       await addDoc(collection(db, 'contactSubmissions'), {
-        name: (document.querySelector('#fullName') as HTMLInputElement).value,
-        email: (document.querySelector('#userEmail') as HTMLInputElement).value,
-        message: (document.querySelector('#userMessage') as HTMLTextAreaElement)
-          .value,
-        timestamp: new Date().toString()
+        name,
+        email,
+        userMessage,
+        timestamp,
+        // Email trigger fields for the Firebase extension
+        to: ['sinamdar@gmail.com'],
+        message: {
+          subject: `New Portfolio Message Received: ${name}`,
+          text: `You received a new message from your portfolio:\n\nName: ${name}\nEmail: ${email}\nMessage: ${userMessage}\n\nReceived: ${timestamp}`,
+          html: `
+            <h2>You've got mail!</h2>
+            <p><strong>Name:</strong> ${name}</p>
+            <p><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>
+            <p><strong>Message:</strong></p>
+            <p>${userMessage}</p>
+            <hr>
+            <p><small>Received: ${timestamp}</small></p>
+          `
+        }
       });
+
       console.log('Document written successfully');
       setViewModal(true);
       (document.querySelector('#contactForm') as HTMLFormElement).reset();
