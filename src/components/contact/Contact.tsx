@@ -32,7 +32,7 @@ export default function Contact() {
         userMessage,
         timestamp,
         // Email trigger fields for the Firebase extension
-        to: ['sinamdar@gmail.com'],
+        to: ['contact@sumedh.dev'],
         message: {
           subject: `New Portfolio Message Received: ${name}`,
           text: `You received a new message from your portfolio:\n\nName: ${name}\nEmail: ${email}\nMessage: ${userMessage}\n\nReceived: ${timestamp}`,
@@ -106,7 +106,7 @@ export default function Contact() {
                     aria-label="External Link"
                     rel="noreferrer"
                     target="_blank"
-                    href="mailto:sinamdar@gmail.com">
+                    href="mailto:contact@sumedh.dev">
                     <svg
                       height="60"
                       fill="currentColor"
