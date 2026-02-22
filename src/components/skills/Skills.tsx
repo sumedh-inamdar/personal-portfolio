@@ -1,4 +1,3 @@
-import React from 'react';
 import { brandIcons } from '../../constants';
 import SkillItem from './SkillItem';
 import { useInView } from 'react-intersection-observer';

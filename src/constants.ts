@@ -1,8 +1,8 @@
-import htmlLogo from './assets/brandIcons/html5.svg';
-import cssLogo from './assets/brandIcons/css3.svg';
 import typescriptLogo from './assets/brandIcons/typescript.svg';
-import tailwindcss from './assets/brandIcons/tailwindcss.svg';
 import reactLogo from './assets/brandIcons/react.svg';
+import vuejsLogo from './assets/brandIcons/vuejs.svg';
+import threejsLogo from './assets/brandIcons/threejs.svg';
+import bazelLogo from './assets/brandIcons/bazel.svg';
 import jestLogo from './assets/brandIcons/jest.svg';
 import webpackLogo from './assets/brandIcons/webpack.svg';
 import gitLogo from './assets/brandIcons/git.svg';
@@ -50,20 +50,20 @@ export const brandIcons = [
     src: reactLogo
   },
   {
+    name: 'Vue.js',
+    src: vuejsLogo
+  },
+  {
+    name: 'Three.js',
+    src: threejsLogo
+  },
+  {
+    name: 'Bazel',
+    src: bazelLogo
+  },
+  {
     name: 'Jest',
     src: jestLogo
-  },
-  {
-    name: 'HTML5',
-    src: htmlLogo
-  },
-  {
-    name: 'CSS3',
-    src: cssLogo
-  },
-  {
-    name: 'Tailwind CSS',
-    src: tailwindcss
   },
   {
     name: 'MongoDB',

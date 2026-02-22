@@ -18,37 +18,43 @@ export default function About() {
             <div className=" flex flex-col md:flex-row items-center space-y-6 md:space-y-0 mt-12 md:mt-16">
               <div className="flex-2 space-y-6 text-lg font-light leading-relaxed tracking-tight">
                 <p className="animateFadeinUp delay100 opacity-0">
-                  Hello! My name is Sumedh Inamdar and I enjoy building things
-                  for the web. I{`'`}m currently self-studying web development
-                  through{' '}
-                  <ExtLink
-                    url="https://www.theodinproject.com"
-                    title="the Odin Project"
-                  />
-                  .
+                  Hello! Welcome to my personal portfolio. My name is Sumedh and
+                  I&apos;m a software engineer specializing in front-end
+                  development. I currently build operational tooling at{' '}
+                  <ExtLink url="https://www.zoox.com" title="Zoox" />,
+                  developing visualization and monitoring tools for autonomous
+                  vehicle operations.
                 </p>
                 <p className="animateFadeinUp delay100 opacity-0">
-                  My prior experience includes managing the technical execution
-                  of MagSafe and several other wireless charging technologies at
+                  My technical focus includes building interactive web
+                  applications with <strong>Vue.js</strong> and{' '}
+                  <strong>TypeScript</strong>, integrating real-time data over
+                  WebSocket connections with C++ backend services and rendering
+                  3D scenes using <strong>Three.js</strong>. I work with REST
+                  APIs, and utilize <strong>Bazel</strong> for managing builds,
+                  deployments, and releases in large-scale monorepo
+                  environments.
+                </p>
+                <p className="animateFadeinUp delay100 opacity-0">
+                  Before transitioning to software engineering, I managed the
+                  technical execution of MagSafe and wireless charging
+                  technologies at{' '}
                   <ExtLink
                     url="https://www.apple.com"
-                    title=" a large corporation"
+                    title="a large corporation"
                   />
-                  , engineering NPI products at{' '}
+                  , engineered NPI products at{' '}
                   <ExtLink
                     url="https://www.brocade.com"
                     title="a networking hardware company"
                   />
-                  , as well as prototype development at{' '}
+                  , and developed prototypes at{' '}
                   <ExtLink
                     url="https://www.crunchbase.com/organization/zyomyx-inc"
                     title="a medical device startup"
                   />
-                  .
-                </p>
-                <p className="animateFadeinUp delay100 opacity-0">
-                  I most enjoy building meaningful products through solving
-                  challenging technical problems in a collaborative environment.
+                  . This diverse background gives me a unique perspective on
+                  building software that bridges hardware and user experience.
                 </p>
               </div>
               <div className="flex-1 p-4 animateFadeinUp delay200 opacity-0">
