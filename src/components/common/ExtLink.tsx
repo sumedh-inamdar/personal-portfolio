@@ -8,8 +8,13 @@ export default function ExtLink({
   title: string;
 }) {
   return (
-    <a href={url} target="_blank" rel="noreferrer" aria-label="External Link">
-      <span className="text-blue hover:underline">{title}</span>
+    <a
+      href={url}
+      target="_blank"
+      rel="noreferrer"
+      aria-label="External Link"
+      className="active:opacity-65 transition-opacity">
+      <span className="text-blue font-medium hover:underline">{title}</span>
     </a>
   );
 }

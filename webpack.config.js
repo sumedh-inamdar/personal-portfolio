@@ -8,7 +8,14 @@ module.exports = {
     filename: 'index_bundle.js'
   },
   devServer: {
-    hot: true
+    hot: true,
+    client: {
+      overlay: {
+        errors: true,
+        warnings: false,
+        runtimeErrors: false
+      }
+    }
   },
   module: {
     rules: [

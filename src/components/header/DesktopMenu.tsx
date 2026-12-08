@@ -9,7 +9,7 @@ export default function DesktopMenu() {
           <a
             key={navItem.name}
             href={navItem.url}
-            className={`font-light text-lg tracking-wide opacity-0 animateFadeinDown ${navItem.delay} hover:text-blue`}>
+            className={`font-medium text-base tracking-tight text-shade7 opacity-0 animateFadeinDown ${navItem.delay} hover:text-blue transition-colors`}>
             <li>{navItem.name}</li>
           </a>
         ))}

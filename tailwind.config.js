@@ -2,7 +2,16 @@ module.exports = {
   content: ['./src/**/*.{html,js,jsx,ts,tsx}'],
   theme: {
     fontFamily: {
-      sans: ['Helvetica', 'sans-serif']
+      sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+      mono: [
+        'JetBrains Mono',
+        'ui-monospace',
+        'SFMono-Regular',
+        'Menlo',
+        'Monaco',
+        'Consolas',
+        'monospace'
+      ]
     },
     extend: {
       letterSpacing: {
@@ -41,5 +50,18 @@ module.exports = {
       }
     }
   },
-  plugins: []
+  plugins: [
+    function ({ addVariant }) {
+      addVariant('hover', '@media (hover: hover) and (pointer: fine) { &:hover }');
+      addVariant(
+        'group-hover',
+        '@media (hover: hover) and (pointer: fine) { :merge(.group):hover & }'
+      );
+      addVariant('touch-active', '&[data-touch-active="true"]');
+      addVariant(
+        'group-touch-active',
+        ':merge(.group)[data-touch-active="true"] &'
+      );
+    }
+  ]
 };

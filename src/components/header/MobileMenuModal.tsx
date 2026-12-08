@@ -18,12 +18,16 @@ export default function MobileMenuModal({ setViewModal }: ModalProps) {
       <div className="fixed inset-y-0 right-0 max-w-[75vw] w-96 shadow-lg bg-shade0 py-6 px-4">
         <div
           onClick={closeModal}
-          className="text-right px-6 cursor-pointer text-2xl hover:text-slate-600">
+          className="text-right px-6 cursor-pointer text-2xl hover:text-slate-600 active:scale-95 active:text-blue transition-all">
           X
         </div>
         <ul className="flex flex-col text-center h-full justify-center space-y-8">
           {navConfig.map((navItem) => (
-            <a onClick={closeModal} key={navItem.name} href={navItem.url}>
+            <a
+              onClick={closeModal}
+              key={navItem.name}
+              href={navItem.url}
+              className="active:text-blue active:scale-95 transition-all inline-block">
               <li>{navItem.name}</li>
             </a>
           ))}

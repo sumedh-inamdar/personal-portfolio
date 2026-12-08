@@ -9,7 +9,7 @@ export default function HamburgerButton({ setViewModal }: ButtonProps) {
 
   return (
     <button
-      className="outline-none mobile-menu-button"
+      className="outline-none mobile-menu-button p-1 rounded-md active:scale-90 active:text-blue transition-all duration-150"
       aria-label="Hamburger"
       onClick={openModal}>
       <svg

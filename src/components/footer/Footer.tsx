@@ -2,8 +2,8 @@ import React from 'react';
 
 export default function Footer() {
   return (
-    <section>
-      <div className="text-center text-sm py-2">
+    <footer>
+      <div className="text-center text-sm text-shade6 font-normal py-6 pb-16 sm:pb-6">
         <a
           className="hover:text-blue transition-all"
           aria-label="External Link"
@@ -13,6 +13,6 @@ export default function Footer() {
           <div>{`Designed & Built by Sumedh Inamdar`}</div>
         </a>
       </div>
-    </section>
+    </footer>
   );
 }

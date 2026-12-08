@@ -5,19 +5,28 @@
 @layer base {
   html {
     @apply scroll-smooth scroll-pt-16;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
   }
   body {
-    @apply font-sans text-lg md:text-xl bg-shade0 text-shade8;
+    @apply font-sans text-lg md:text-xl bg-shade0 text-shade8 antialiased;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.04em;
   }
   input,
   textarea {
-    @apply px-2 py-1 focus:pl-4 transition-all text-base border border-shade8 rounded-lg hover:bg-shade2 focus:bg-blue focus:text-shade0;
+    @apply px-3 py-2 focus:pl-4 transition-all text-base border border-shade3 rounded-md bg-shade0/95 backdrop-blur-sm hover:border-shade4 focus:bg-blue focus:border-blue focus:text-shade0;
   }
   input::placeholder,
   textarea::placeholder {
-    @apply text-shade8 opacity-60 hover:text-shade0 focus:text-shade0;
+    @apply text-shade8 opacity-50 hover:text-shade0 focus:text-shade0;
   }
-  input:focus::placeholder, textarea:focus::placeholder {
+  input:focus::placeholder,
+  textarea:focus::placeholder {
     @apply text-shade0;
   }
   textarea:focus,
@@ -25,40 +34,181 @@
     outline: none;
   }
 }
+
 @layer components {
-  .btn-primary {
-    @apply border-shade8 border-2 px-6 py-2 rounded-lg text-base hover:bg-blue hover:text-shade0 hover:border-shade0 transition-all;
+  .btn-cta-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm sm:text-base font-medium bg-shade8 text-shade0 border-0 rounded-md transition-all duration-150 select-none;
+    box-shadow: 4px 4px 0 rgba(37, 99, 235, 0.35);
   }
+
+  .btn-cta-secondary,
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm sm:text-base font-medium bg-shade0/95 backdrop-blur-sm text-shade8 border border-shade3/90 rounded-md transition-all duration-150 select-none;
+    box-shadow: 4px 4px 0 rgba(148, 163, 184, 0.28);
+  }
+
+  .btn-cta-ghost {
+    @apply inline-flex items-center gap-1.5 text-xs font-mono font-semibold uppercase tracking-wider text-shade7 hover:text-blue active:text-blue active:scale-95 transition-all duration-150;
+  }
+
+  .skill-domain-card {
+    box-shadow: 4px 4px 0 rgba(148, 163, 184, 0.24);
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .projCard {
+    box-shadow: 4px 4px 0 rgba(148, 163, 184, 0.22),
+      0 10px 28px -10px rgba(33, 37, 41, 0.12);
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  .btn-cta-arrow {
+    @apply inline-block transition-transform duration-200;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn-cta-primary:hover {
+      background-color: #2563eb;
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 rgba(37, 99, 235, 0.2),
+        0 8px 20px -6px rgba(37, 99, 235, 0.4);
+    }
+    .btn-cta-secondary:hover,
+    .btn-primary:hover {
+      border-color: rgba(37, 99, 235, 0.45);
+      color: #2563eb;
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 rgba(37, 99, 235, 0.18);
+    }
+    .skill-domain-card:hover {
+      border-color: rgba(37, 99, 235, 0.45);
+      box-shadow: 5px 5px 0 rgba(37, 99, 235, 0.16),
+        0 10px 24px -8px rgba(37, 99, 235, 0.14);
+    }
+    .projCard:hover {
+      border-color: rgba(37, 99, 235, 0.4);
+      box-shadow: 5px 5px 0 rgba(37, 99, 235, 0.15),
+        0 12px 30px -10px rgba(37, 99, 235, 0.14);
+    }
+    .btn-cta-primary:hover .btn-cta-arrow,
+    .btn-cta-secondary:hover .btn-cta-arrow,
+    .btn-cta-ghost:hover .btn-cta-arrow {
+      transform: translateX(3px);
+    }
+  }
+
+  .btn-cta-primary:active,
+  .btn-cta-primary[data-touch-active='true'] {
+    background-color: #2563eb;
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 rgba(37, 99, 235, 0.25);
+  }
+  .btn-cta-secondary:active,
+  .btn-cta-secondary[data-touch-active='true'],
+  .btn-primary:active,
+  .btn-primary[data-touch-active='true'] {
+    border-color: rgba(37, 99, 235, 0.55);
+    color: #2563eb;
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 rgba(37, 99, 235, 0.2);
+  }
+  .skill-domain-card[data-touch-active='true'] {
+    border-color: rgba(37, 99, 235, 0.5);
+    box-shadow: 5px 5px 0 rgba(37, 99, 235, 0.18),
+      0 10px 24px -8px rgba(37, 99, 235, 0.16);
+  }
+  .projCard[data-touch-active='true'] {
+    border-color: rgba(37, 99, 235, 0.45);
+    box-shadow: 5px 5px 0 rgba(37, 99, 235, 0.16),
+      0 12px 30px -10px rgba(37, 99, 235, 0.15);
+  }
+  .btn-cta-primary:active .btn-cta-arrow,
+  .btn-cta-primary[data-touch-active='true'] .btn-cta-arrow,
+  .btn-cta-secondary:active .btn-cta-arrow,
+  .btn-cta-secondary[data-touch-active='true'] .btn-cta-arrow,
+  .btn-cta-ghost:active .btn-cta-arrow,
+  .btn-cta-ghost[data-touch-active='true'] .btn-cta-arrow {
+    transform: translateX(3px);
+  }
+
+  .scene-edge-mask {
+    -webkit-mask-image: radial-gradient(
+      ellipse 92% 88% at 64% 50%,
+      #000 46%,
+      transparent 100%
+    );
+    mask-image: radial-gradient(
+      ellipse 92% 88% at 64% 50%,
+      #000 46%,
+      transparent 100%
+    );
+  }
+  .hero-text-halo {
+    background: radial-gradient(
+      ellipse 72% 68% at 44% 50%,
+      rgba(248, 249, 250, 0.98) 38%,
+      rgba(248, 249, 250, 0.86) 62%,
+      rgba(248, 249, 250, 0) 100%
+    );
+  }
+  .about-text-halo {
+    background: radial-gradient(
+      ellipse 78% 74% at 46% 50%,
+      rgba(248, 249, 250, 0.97) 45%,
+      rgba(248, 249, 250, 0.84) 70%,
+      rgba(248, 249, 250, 0) 100%
+    );
+  }
+
+  .projName {
+    letter-spacing: -0.04em;
+  }
+  .projTech {
+    @apply font-mono not-italic;
+  }
+
   .text-gradient {
     @apply bg-clip-text text-transparent bg-gradient-to-r from-[#4dc9e6] to-[#210cae];
   }
-  .projWrap:nth-child(odd) video {
+  .projWrap:nth-child(odd) .projMedia {
     grid-area: 1 / 1 / 7 / 8;
+  }
+  .projWrap:nth-child(even) .projMedia {
+    grid-area: 1 / 6 / 7 / 13;
+  }
+  .projWrap:nth-child(odd) .projMediaVisible {
     @apply animateFadeinLeft;
   }
-  .projWrap:nth-child(even) video {
-    grid-area: 1 / 6 / 7 / 13;
+  .projWrap:nth-child(even) .projMediaVisible {
     @apply animateFadeinRight;
   }
   .projWrap:nth-child(odd) .projData {
     grid-area: 2 / 7 / 7 / 13;
-    @apply text-left md:text-right animateFadeinRight;
+    @apply text-left md:text-right;
   }
   .projWrap:nth-child(even) .projData {
     grid-area: 2 / 1 / 7 / 7;
+  }
+  .projWrap:nth-child(odd) .projDataVisible {
+    @apply animateFadeinRight;
+  }
+  .projWrap:nth-child(even) .projDataVisible {
     @apply animateFadeinLeft;
   }
-  .projWrap:nth-child(odd) .projTech {
+  .projWrap:nth-child(odd) .projTech,
+  .projWrap:nth-child(odd) .projBadge {
     @apply justify-start md:justify-end;
   }
   .projWrap:nth-child(odd) .projLinks {
-    @apply justify-end;
+    @apply justify-start md:justify-end;
   }
   .projWrap:nth-child(even) .projLinks {
-    @apply justify-end md:justify-start;
+    @apply justify-start;
   }
+
   .typewriter {
-    @apply border-shade5 border-r-[0.15em] border-solid whitespace-nowrap;
+    @apply font-mono border-shade5 border-r-[0.15em] border-solid whitespace-nowrap;
+    letter-spacing: 0.02em;
   }
   .typeEffect {
     animation: typing 10.5s steps(19, end) infinite,
@@ -66,6 +216,9 @@
   }
   .animateSlide {
     animation: slide 10.5s steps(3) infinite;
+  }
+  .animateCaret {
+    animation: blink-caret 0.75s step-end infinite;
   }
   .animateFadeinUp {
     animation: fade-in-up 400ms ease-in-out forwards;
@@ -79,10 +232,11 @@
   .animateFadeinRight {
     animation: fade-in-right 400ms ease-in-out forwards;
   }
+
   @keyframes fade-in-up {
     0% {
       opacity: 0;
-      transform: translateY(100%);
+      transform: translateY(24px);
     }
     100% {
       opacity: 1;
@@ -92,7 +246,7 @@
   @keyframes fade-in-down {
     0% {
       opacity: 0;
-      transform: translateY(-100%);
+      transform: translateY(-20px);
     }
     100% {
       opacity: 1;
@@ -102,7 +256,7 @@
   @keyframes fade-in-left {
     0% {
       opacity: 0;
-      transform: translateX(100%);
+      transform: translateX(-28px);
     }
     100% {
       opacity: 1;
@@ -112,7 +266,7 @@
   @keyframes fade-in-right {
     0% {
       opacity: 0;
-      transform: translateX(-100%);
+      transform: translateX(28px);
     }
     100% {
       opacity: 1;
@@ -124,29 +278,26 @@
     33%,
     66%,
     100% {
-      width: 0em;
+      width: 0ch;
     }
     7.5%,
     25.5% {
-      width: 10.8em;
+      width: 19.6ch;
     }
     40.5%,
     58.5% {
-      width: 9.8em;
+      width: 17.6ch;
     }
     73.5%,
     91.5% {
-      width: 7.1em;
+      width: 13.5ch;
     }
   }
-
   @keyframes slide {
     100% {
       top: -96px;
     }
   }
-
-  /* The typewriter cursor effect */
   @keyframes blink-caret {
     from,
     to {

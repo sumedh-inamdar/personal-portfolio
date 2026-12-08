@@ -16,7 +16,8 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "jsx": "react-jsx",
-    "noUnusedParameters": true
+    "noUnusedParameters": true,
+    "types": ["jest", "node", "react", "react-dom", "three", "webpack-env"]
   },
   "include": ["./src"]
 }

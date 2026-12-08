@@ -23,7 +23,10 @@ export default function SubmitModal({
           <div className="text-base">
             I will get back in touch in 24-48 hours.
           </div>
-          <button className="btn-primary" onClick={() => setViewModal(false)}>
+          <button
+            type="button"
+            className="btn-cta-secondary"
+            onClick={() => setViewModal(false)}>
             Close
           </button>
         </div>

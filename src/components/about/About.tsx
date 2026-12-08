@@ -7,66 +7,94 @@ import ExtLink from '../common/ExtLink';
 export default function About() {
   const { ref, inView } = useInView({
     triggerOnce: true,
-    threshold: 0.35
+    threshold: 0.2
   });
   return (
-    <section id="about" className="mb-12 md:mb-16">
+    <section id="about" className="mb-16 md:mb-24">
       <div className="min-h-[400px]" ref={ref}>
-        {inView && (
-          <div>
-            <SectionHeader title="About" />
-            <div className=" flex flex-col md:flex-row items-center space-y-6 md:space-y-0 mt-12 md:mt-16">
-              <div className="flex-2 space-y-6 text-lg font-light leading-relaxed tracking-tight">
-                <p className="animateFadeinUp delay100 opacity-0">
-                  Hello! Welcome to my personal portfolio. My name is Sumedh and
-                  I&apos;m a software engineer specializing in front-end
-                  development. I currently build operational tooling at{' '}
-                  <ExtLink url="https://www.zoox.com" title="Zoox" />,
-                  developing visualization and monitoring tools for autonomous
-                  vehicle operations.
-                </p>
-                <p className="animateFadeinUp delay100 opacity-0">
-                  My technical focus includes building interactive web
-                  applications with <strong>Vue.js</strong> and{' '}
-                  <strong>TypeScript</strong>, integrating real-time data over
-                  WebSocket connections with C++ backend services and rendering
-                  3D scenes using <strong>Three.js</strong>. I work with REST
-                  APIs, and utilize <strong>Bazel</strong> for managing builds,
-                  deployments, and releases in large-scale monorepo
-                  environments.
-                </p>
-                <p className="animateFadeinUp delay100 opacity-0">
-                  Before transitioning to software engineering, I managed the
-                  technical execution of MagSafe and wireless charging
-                  technologies at{' '}
-                  <ExtLink
-                    url="https://www.apple.com"
-                    title="a large corporation"
-                  />
-                  , engineered NPI products at{' '}
-                  <ExtLink
-                    url="https://www.brocade.com"
-                    title="a networking hardware company"
-                  />
-                  , and developed prototypes at{' '}
-                  <ExtLink
-                    url="https://www.crunchbase.com/organization/zyomyx-inc"
-                    title="a medical device startup"
-                  />
-                  . This diverse background gives me a unique perspective on
-                  building software that bridges hardware and user experience.
-                </p>
-              </div>
-              <div className="flex-1 p-4 animateFadeinUp delay200 opacity-0">
-                <img
-                  src={portrait}
-                  alt="sumedh's portrait"
-                  className="opacity-75 hover:opacity-100 shadow-start shadow-shade8 rounded hover:shadow-finish hover:shadow-blue transition-all max-w-[300px] md:max-w-full"
+        <div className="relative isolate">
+          <SectionHeader title="About" visible={inView} />
+          <div className="flex flex-col md:flex-row items-center md:items-start space-y-8 md:space-y-0 md:gap-12 mt-10 md:mt-14">
+            <div className="relative isolate flex-2 space-y-6 text-lg text-shade7 font-normal leading-relaxed">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-x-4 sm:-inset-x-10 -inset-y-10 -z-10 about-text-halo"
+              />
+              <p
+                className={`opacity-0 ${
+                  inView ? 'animateFadeinUp delay100' : ''
+                }`}>
+                I&apos;m a front-end software engineer at{' '}
+                <ExtLink url="https://www.zoox.com" title="Zoox" />, where I
+                build real-time visualization and monitoring interfaces for
+                autonomous vehicle operations.
+              </p>
+              <p
+                className={`opacity-0 ${
+                  inView ? 'animateFadeinUp delay200' : ''
+                }`}>
+                Day to day, my work sits at the intersection of high-frequency
+                data and interactive UI&mdash;streaming live C++ backend
+                telemetry over WebSockets, rendering spatial 3D scenes in{' '}
+                <strong className="font-semibold text-shade8">Three.js</strong>,
+                and shipping applications with{' '}
+                <strong className="font-semibold text-shade8">Vue.js</strong>,{' '}
+                <strong className="font-semibold text-shade8">
+                  TypeScript
+                </strong>
+                , and{' '}
+                <strong className="font-semibold text-shade8">Bazel</strong> in
+                a large-scale monorepo.
+              </p>
+              <p
+                className={`opacity-0 ${
+                  inView ? 'animateFadeinUp delay300' : ''
+                }`}>
+                Before moving into software, my career spanned three distinct
+                chapters in hardware. At{' '}
+                <ExtLink url="https://www.apple.com" title="Apple" />, I served
+                as an engineering program manager on the power technology team,
+                managing technology development for MagSafe and wireless
+                charging across power delivery and safety architecture. Earlier
+                at <ExtLink url="https://www.brocade.com" title="Brocade" />, I
+                worked across NPI and production manufacturing&mdash;driving
+                yield and throughput by root-causing diagnostic test failures,
+                PCB assembly defects, and mechanical issues. And at medical
+                device startup{' '}
+                <ExtLink
+                  url="https://www.crunchbase.com/organization/zyomyx-inc"
+                  title="Zyomyx"
                 />
-              </div>
+                , I built out the prototyping lab as the sole engineer,
+                designing and prototyping small precision plastic assemblies in
+                3D CAD.
+              </p>
+              <p
+                className={`opacity-0 ${
+                  inView ? 'animateFadeinUp delay400' : ''
+                }`}>
+                Each of those roles added a different dimension&mdash;from
+                scrappy zero-to-one physical design and factory-floor debugging
+                to cross-functional execution at scale&mdash;and together they
+                shape how I build software today: obsessive about reliability,
+                performance, and translating complex physical systems into clear
+                user experiences. Outside of work, you&apos;ll usually find me
+                on the tennis court.
+              </p>
+            </div>
+            <div
+              className={`flex-1 p-4 md:pt-2 opacity-0 ${
+                inView ? 'animateFadeinUp delay300' : ''
+              }`}>
+              <img
+                data-touch="true"
+                src={portrait}
+                alt="sumedh's portrait"
+                className="bg-shade0 contrast-95 hover:contrast-100 touch-active:contrast-100 shadow-start shadow-shade8 rounded hover:shadow-finish hover:shadow-blue touch-active:shadow-finish touch-active:shadow-blue transition-all duration-200 max-w-[300px] md:max-w-full select-none"
+              />
             </div>
           </div>
-        )}
+        </div>
       </div>
     </section>
   );
