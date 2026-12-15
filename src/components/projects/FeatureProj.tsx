@@ -107,7 +107,7 @@ export default function FeatureProj({ data }: dataProps) {
 
         <div
           data-touch="true"
-          className="projCard rounded-xl border border-shade3/90 bg-shade0/95 backdrop-blur-md overflow-hidden">
+          className="projCard rounded-xl border border-shade3/90 bg-shade0/95 dark:bg-shade1/90 backdrop-blur-md overflow-hidden">
           <div className="text-shade7 font-normal leading-relaxed text-base p-4 md:p-6">
             {data.description}
           </div>

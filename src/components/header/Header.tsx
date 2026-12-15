@@ -1,6 +1,7 @@
 import React from 'react';
 import DesktopMenu from './DesktopMenu';
 import MobileMenu from './MobileMenu';
+import ThemeToggle from './ThemeToggle';
 
 let lastScroll = 0;
 const hysteresis = 50;
@@ -44,8 +45,11 @@ export default function Header() {
           </span>
         </a>
       </div>
-      <DesktopMenu />
-      <MobileMenu />
+      <div className="flex items-center gap-4 sm:gap-6">
+        <DesktopMenu />
+        <ThemeToggle />
+        <MobileMenu />
+      </div>
     </header>
   );
 }

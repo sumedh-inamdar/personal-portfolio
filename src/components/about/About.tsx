@@ -90,7 +90,7 @@ export default function About() {
                 data-touch="true"
                 src={portrait}
                 alt="sumedh's portrait"
-                className="bg-shade0 contrast-95 hover:contrast-100 touch-active:contrast-100 shadow-start shadow-shade8 rounded hover:shadow-finish hover:shadow-blue touch-active:shadow-finish touch-active:shadow-blue transition-all duration-200 max-w-[300px] md:max-w-full select-none"
+                className="bg-shade0 contrast-95 hover:contrast-100 touch-active:contrast-100 shadow-start shadow-shade8 dark:shadow-shade3 rounded hover:shadow-finish hover:shadow-blue dark:hover:shadow-blue touch-active:shadow-finish touch-active:shadow-blue dark:touch-active:shadow-blue transition-all duration-200 max-w-[300px] md:max-w-full select-none"
               />
             </div>
           </div>

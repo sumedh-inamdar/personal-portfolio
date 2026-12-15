@@ -11,11 +11,11 @@ export default function MobileMenuModal({ setViewModal }: ModalProps) {
   return (
     <nav>
       <div
-        className="fixed inset-0 bg-shade0 bg-opacity-50 overflow-y-auto h-full w-full"
+        className="fixed inset-0 bg-black/45 backdrop-blur-sm overflow-y-auto h-full w-full"
         id="my-modal"
         onClick={closeModal}
       />
-      <div className="fixed inset-y-0 right-0 max-w-[75vw] w-96 shadow-lg bg-shade0 py-6 px-4">
+      <div className="fixed inset-y-0 right-0 max-w-[75vw] w-80 shadow-2xl bg-shade0 dark:bg-shade1 border-l border-shade2 py-6 px-4">
         <div
           onClick={closeModal}
           className="text-right px-6 cursor-pointer text-2xl hover:text-slate-600 active:scale-95 active:text-blue transition-all">

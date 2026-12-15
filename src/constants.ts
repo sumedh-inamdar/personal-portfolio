@@ -50,6 +50,7 @@ export const navConfig = [
 export interface SkillItemData {
   name: string;
   src: string;
+  darkClass?: string;
 }
 
 export interface SkillCategory {
@@ -80,7 +81,7 @@ export const skillCategories: SkillCategory[] = [
     subtitle: 'Telemetry & spatial rendering',
     delay: 'delay100',
     skills: [
-      { name: 'Three.js', src: threejsLogo },
+      { name: 'Three.js', src: threejsLogo, darkClass: 'dark:invert' },
       { name: 'WebGL / Canvas', src: webglLogo },
       { name: 'WebSockets', src: websocketsLogo },
       { name: 'REST APIs', src: apiLogo }
@@ -92,10 +93,10 @@ export const skillCategories: SkillCategory[] = [
     subtitle: 'APIs, persistence & hosting',
     delay: 'delay200',
     skills: [
-      { name: 'Node.js', src: nodejs },
-      { name: 'Express', src: expressjs },
+      { name: 'Node.js', src: nodejs, darkClass: 'dark:brightness-150' },
+      { name: 'Express', src: expressjs, darkClass: 'dark:invert' },
       { name: 'Firebase', src: firebaseLogo },
-      { name: 'MongoDB', src: mongodb }
+      { name: 'MongoDB', src: mongodb, darkClass: 'dark:brightness-125' }
     ]
   },
   {

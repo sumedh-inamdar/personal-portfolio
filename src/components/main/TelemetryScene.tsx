@@ -117,13 +117,17 @@ export default function TelemetryScene() {
     const initialWidth = Math.max(window.innerWidth, 1);
     const initialHeight = Math.max(window.innerHeight, 1);
 
+    let isDarkTheme = document.documentElement.classList.contains('dark');
+    const initialBg = isDarkTheme ? '#0a0e17' : '#f8f9fa';
+
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(initialWidth, initialHeight);
-    renderer.setClearColor('#f8f9fa', 0);
+    renderer.setClearColor(initialBg, 0);
     container.append(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2('#f8f9fa', 0.044);
+    const fog = new THREE.FogExp2(initialBg, 0.044);
+    scene.fog = fog;
 
     const camera = new THREE.PerspectiveCamera(
       40,
@@ -132,24 +136,35 @@ export default function TelemetryScene() {
       90
     );
 
-    // Subtle reference ground grid that dissolves into fog
-    const gridHelper = new THREE.GridHelper(
+    const configureGridOpacity = (grid: THREE.GridHelper, opacity: number) => {
+      if (Array.isArray(grid.material)) {
+        for (const mat of grid.material) {
+          mat.transparent = true;
+          mat.opacity = opacity;
+        }
+      } else {
+        grid.material.transparent = true;
+        grid.material.opacity = opacity;
+      }
+    };
+
+    // Light & Dark reference ground grids that dissolve into fog
+    const lightGrid = new THREE.GridHelper(
       FIELD_SPAN,
       20,
       '#cbd5e1',
       '#e2e8f0'
     );
-    gridHelper.position.y = -0.04;
-    if (Array.isArray(gridHelper.material)) {
-      for (const mat of gridHelper.material) {
-        mat.transparent = true;
-        mat.opacity = 0.55;
-      }
-    } else {
-      gridHelper.material.transparent = true;
-      gridHelper.material.opacity = 0.55;
-    }
-    scene.add(gridHelper);
+    lightGrid.position.y = -0.04;
+    configureGridOpacity(lightGrid, 0.55);
+    lightGrid.visible = !isDarkTheme;
+    scene.add(lightGrid);
+
+    const darkGrid = new THREE.GridHelper(FIELD_SPAN, 20, '#1e293b', '#141c2e');
+    darkGrid.position.y = -0.04;
+    configureGridOpacity(darkGrid, 0.72);
+    darkGrid.visible = isDarkTheme;
+    scene.add(darkGrid);
 
     // Terrain point-cloud & wireframe mesh sharing dynamic vertex positions
     const terrainGeometry = new THREE.BufferGeometry();
@@ -157,9 +172,9 @@ export default function TelemetryScene() {
     const baseYValues = new Float32Array(POINT_COUNT);
     const colors = new Float32Array(POINT_COUNT * 3);
 
-    const slateLow = new THREE.Color('#94a3b8');
+    const slateLow = new THREE.Color(isDarkTheme ? '#334155' : '#94a3b8');
     const slateMid = new THREE.Color('#64748b');
-    const cobalt = new THREE.Color('#2563eb');
+    const cobalt = new THREE.Color(isDarkTheme ? '#3b82f6' : '#2563eb');
     const cyan = new THREE.Color('#38bdf8');
     const tempColor = new THREE.Color();
 
@@ -311,6 +326,42 @@ export default function TelemetryScene() {
         activeColor: new THREE.Color('#2563eb')
       });
     }
+
+    const applyThemePalette = () => {
+      isDarkTheme = document.documentElement.classList.contains('dark');
+      const bg = isDarkTheme ? '#0a0e17' : '#f8f9fa';
+      const primaryAccent = isDarkTheme ? '#3b82f6' : '#2563eb';
+      const boxBaseHex = isDarkTheme ? '#475569' : '#64748b';
+      const boxActiveHex = isDarkTheme ? '#60a5fa' : '#2563eb';
+
+      renderer.setClearColor(bg, 0);
+      fog.color.set(bg);
+      lightGrid.visible = !isDarkTheme;
+      darkGrid.visible = isDarkTheme;
+
+      slateLow.set(isDarkTheme ? '#334155' : '#94a3b8');
+      slateMid.set('#64748b');
+      cobalt.set(primaryAccent);
+
+      pathMaterial.color.set(primaryAccent);
+      egoBodyMaterial.color.set(primaryAccent);
+      ringMaterial.color.set(primaryAccent);
+
+      for (const obj of trackedObjects) {
+        obj.baseColor.set(boxBaseHex);
+        obj.activeColor.set(boxActiveHex);
+      }
+    };
+
+    applyThemePalette();
+
+    const themeObserver = new MutationObserver(() => {
+      applyThemePalette();
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class']
+    });
 
     // Spherical camera rig + scroll choreography + user orbit + raycast
     const raycaster = new THREE.Raycaster();
@@ -481,7 +532,12 @@ export default function TelemetryScene() {
       const pageProgress = THREE.MathUtils.clamp(scrollY / maxScroll, 0, 1);
 
       // Smoothly attenuate canvas opacity below the Hero so body copy stays crisp
-      const targetOpacity = THREE.MathUtils.lerp(1, 0.36, heroLeave);
+      const minBelowFoldOpacity = isDarkTheme ? 0.44 : 0.36;
+      const targetOpacity = THREE.MathUtils.lerp(
+        1,
+        minBelowFoldOpacity,
+        heroLeave
+      );
       currentSceneOpacity = THREE.MathUtils.lerp(
         currentSceneOpacity,
         targetOpacity,
@@ -662,16 +718,19 @@ export default function TelemetryScene() {
 
     return () => {
       cancelAnimationFrame(animationFrameId);
+      themeObserver.disconnect();
       window.removeEventListener('pointerdown', handlePointerDown);
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('pointerup', handlePointerUp);
       window.removeEventListener('blur', handleBlur);
       window.removeEventListener('resize', handleResize);
-      gridHelper.geometry.dispose();
-      if (Array.isArray(gridHelper.material)) {
-        for (const mat of gridHelper.material) mat.dispose();
-      } else {
-        gridHelper.material.dispose();
+      for (const grid of [lightGrid, darkGrid]) {
+        grid.geometry.dispose();
+        if (Array.isArray(grid.material)) {
+          for (const mat of grid.material) mat.dispose();
+        } else {
+          grid.material.dispose();
+        }
       }
       terrainGeometry.dispose();
       pointsMaterial.dispose();

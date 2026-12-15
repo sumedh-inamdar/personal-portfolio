@@ -27,12 +27,12 @@ export default function BuildBadge({
 
   const textColor =
     variant === 'card'
-      ? 'text-shade5 group-hover:text-shade1 group-touch-active:text-shade1'
+      ? 'text-shade5 group-hover:text-white/85 group-touch-active:text-white/85'
       : 'text-shade5';
 
   const symbolColor =
     variant === 'card'
-      ? 'text-blue group-hover:text-shade0 group-touch-active:text-shade0'
+      ? 'text-blue group-hover:text-white group-touch-active:text-white'
       : 'text-blue';
 
   return (

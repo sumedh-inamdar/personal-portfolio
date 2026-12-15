@@ -27,7 +27,7 @@ export default function RegularProj({ data }: dataProps) {
       className="list-none min-h-[300px] transition-transform duration-200 hover:-translate-y-2 touch-active:-translate-y-1.5">
       <div
         data-touch="true"
-        className={`group h-full min-h-[300px] flex flex-col space-y-6 p-6 text-left rounded-lg border border-shade3 hover:border-blue touch-active:border-blue shadow-lg bg-shade0/95 backdrop-blur-sm hover:bg-blue touch-active:bg-blue text-shade8 hover:text-shade0 touch-active:text-shade0 transition-colors duration-200 opacity-0 ${
+        className={`group h-full min-h-[300px] flex flex-col space-y-6 p-6 text-left rounded-lg border border-shade3 hover:border-blue touch-active:border-blue shadow-lg bg-shade0/95 dark:bg-shade1/90 backdrop-blur-sm hover:bg-blue touch-active:bg-blue text-shade8 hover:text-white touch-active:text-white transition-colors duration-200 opacity-0 ${
           inView ? `animateFadeinUp ${data.delay ?? ''}` : ''
         }`}>
         <div className="flex justify-between items-start gap-2">
@@ -82,7 +82,7 @@ export default function RegularProj({ data }: dataProps) {
             </a>
           </div>
         </div>
-        <p className="flex-1 text-base font-normal leading-relaxed text-shade7 group-hover:text-shade0 group-touch-active:text-shade0">
+        <p className="flex-1 text-base font-normal leading-relaxed text-shade7 group-hover:text-white group-touch-active:text-white">
           {data.description}
         </p>
         <div className="flex gap-1.5 flex-wrap">

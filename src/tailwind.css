@@ -3,13 +3,39 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --shade0: 248, 249, 250;
+    --shade1: 233, 236, 239;
+    --shade2: 222, 226, 230;
+    --shade3: 206, 212, 218;
+    --shade4: 173, 181, 189;
+    --shade5: 108, 117, 125;
+    --shade6: 73, 80, 87;
+    --shade7: 52, 58, 64;
+    --shade8: 33, 37, 41;
+    --blue: 37, 99, 235;
+    color-scheme: light;
+  }
+  html.dark {
+    --shade0: 10, 14, 23;
+    --shade1: 20, 28, 44;
+    --shade2: 32, 43, 64;
+    --shade3: 48, 63, 90;
+    --shade4: 94, 111, 138;
+    --shade5: 144, 160, 187;
+    --shade6: 180, 193, 216;
+    --shade7: 217, 226, 240;
+    --shade8: 243, 246, 252;
+    --blue: 59, 130, 246;
+    color-scheme: dark;
+  }
   html {
     @apply scroll-smooth scroll-pt-16;
     -webkit-tap-highlight-color: transparent;
     overflow-x: clip;
   }
   body {
-    @apply font-sans text-lg md:text-xl bg-shade0 text-shade8 antialiased;
+    @apply font-sans text-lg md:text-xl bg-shade0 text-shade8 antialiased transition-colors duration-200;
     overflow-x: clip;
   }
   h1,
@@ -19,15 +45,15 @@
   }
   input,
   textarea {
-    @apply px-3 py-2 focus:pl-4 transition-all text-base border border-shade3 rounded-md bg-shade0/95 backdrop-blur-sm hover:border-shade4 focus:bg-blue focus:border-blue focus:text-shade0;
+    @apply px-3 py-2 focus:pl-4 transition-all text-base border border-shade3 rounded-md bg-shade0/95 dark:bg-shade1/90 backdrop-blur-sm hover:border-shade4 focus:bg-blue focus:border-blue focus:text-white;
   }
   input::placeholder,
   textarea::placeholder {
-    @apply text-shade8 opacity-50 hover:text-shade0 focus:text-shade0;
+    @apply text-shade8 opacity-50 focus:text-white;
   }
   input:focus::placeholder,
   textarea:focus::placeholder {
-    @apply text-shade0;
+    @apply text-white opacity-80;
   }
   textarea:focus,
   input:focus {
@@ -68,27 +94,28 @@
 
   @media (hover: hover) and (pointer: fine) {
     .btn-cta-primary:hover {
-      background-color: #2563eb;
+      background-color: rgb(var(--blue));
+      color: #ffffff;
       transform: translate(-1px, -1px);
-      box-shadow: 5px 5px 0 rgba(37, 99, 235, 0.2),
-        0 8px 20px -6px rgba(37, 99, 235, 0.4);
+      box-shadow: 5px 5px 0 rgba(var(--blue), 0.22),
+        0 8px 20px -6px rgba(var(--blue), 0.42);
     }
     .btn-cta-secondary:hover,
     .btn-primary:hover {
-      border-color: rgba(37, 99, 235, 0.45);
-      color: #2563eb;
+      border-color: rgba(var(--blue), 0.55);
+      color: rgb(var(--blue));
       transform: translate(-1px, -1px);
-      box-shadow: 5px 5px 0 rgba(37, 99, 235, 0.18);
+      box-shadow: 5px 5px 0 rgba(var(--blue), 0.2);
     }
     .skill-domain-card:hover {
-      border-color: rgba(37, 99, 235, 0.45);
-      box-shadow: 5px 5px 0 rgba(37, 99, 235, 0.16),
-        0 10px 24px -8px rgba(37, 99, 235, 0.14);
+      border-color: rgba(var(--blue), 0.5);
+      box-shadow: 5px 5px 0 rgba(var(--blue), 0.18),
+        0 10px 24px -8px rgba(var(--blue), 0.16);
     }
     .projCard:hover {
-      border-color: rgba(37, 99, 235, 0.4);
-      box-shadow: 5px 5px 0 rgba(37, 99, 235, 0.15),
-        0 12px 30px -10px rgba(37, 99, 235, 0.14);
+      border-color: rgba(var(--blue), 0.45);
+      box-shadow: 5px 5px 0 rgba(var(--blue), 0.16),
+        0 12px 30px -10px rgba(var(--blue), 0.16);
     }
     .btn-cta-primary:hover .btn-cta-arrow,
     .btn-cta-secondary:hover .btn-cta-arrow,
@@ -99,28 +126,29 @@
 
   .btn-cta-primary:active,
   .btn-cta-primary[data-touch-active='true'] {
-    background-color: #2563eb;
+    background-color: rgb(var(--blue));
+    color: #ffffff;
     transform: translate(2px, 2px);
-    box-shadow: 1px 1px 0 rgba(37, 99, 235, 0.25);
+    box-shadow: 1px 1px 0 rgba(var(--blue), 0.25);
   }
   .btn-cta-secondary:active,
   .btn-cta-secondary[data-touch-active='true'],
   .btn-primary:active,
   .btn-primary[data-touch-active='true'] {
-    border-color: rgba(37, 99, 235, 0.55);
-    color: #2563eb;
+    border-color: rgba(var(--blue), 0.6);
+    color: rgb(var(--blue));
     transform: translate(2px, 2px);
-    box-shadow: 1px 1px 0 rgba(37, 99, 235, 0.2);
+    box-shadow: 1px 1px 0 rgba(var(--blue), 0.22);
   }
   .skill-domain-card[data-touch-active='true'] {
-    border-color: rgba(37, 99, 235, 0.5);
-    box-shadow: 5px 5px 0 rgba(37, 99, 235, 0.18),
-      0 10px 24px -8px rgba(37, 99, 235, 0.16);
+    border-color: rgba(var(--blue), 0.55);
+    box-shadow: 5px 5px 0 rgba(var(--blue), 0.2),
+      0 10px 24px -8px rgba(var(--blue), 0.18);
   }
   .projCard[data-touch-active='true'] {
-    border-color: rgba(37, 99, 235, 0.45);
-    box-shadow: 5px 5px 0 rgba(37, 99, 235, 0.16),
-      0 12px 30px -10px rgba(37, 99, 235, 0.15);
+    border-color: rgba(var(--blue), 0.5);
+    box-shadow: 5px 5px 0 rgba(var(--blue), 0.18),
+      0 12px 30px -10px rgba(var(--blue), 0.16);
   }
   .btn-cta-primary:active .btn-cta-arrow,
   .btn-cta-primary[data-touch-active='true'] .btn-cta-arrow,
@@ -146,17 +174,17 @@
   .hero-text-halo {
     background: radial-gradient(
       ellipse 72% 68% at 44% 50%,
-      rgba(248, 249, 250, 0.98) 38%,
-      rgba(248, 249, 250, 0.86) 62%,
-      rgba(248, 249, 250, 0) 100%
+      rgba(var(--shade0), 0.97) 38%,
+      rgba(var(--shade0), 0.85) 62%,
+      rgba(var(--shade0), 0) 100%
     );
   }
   .about-text-halo {
     background: radial-gradient(
       ellipse 78% 74% at 46% 50%,
-      rgba(248, 249, 250, 0.97) 45%,
-      rgba(248, 249, 250, 0.84) 70%,
-      rgba(248, 249, 250, 0) 100%
+      rgba(var(--shade0), 0.96) 45%,
+      rgba(var(--shade0), 0.82) 70%,
+      rgba(var(--shade0), 0) 100%
     );
   }
 

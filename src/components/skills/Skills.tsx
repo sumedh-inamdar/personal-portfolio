@@ -22,7 +22,7 @@ export default function Skills() {
               className="transition-transform duration-200 hover:-translate-y-1 touch-active:-translate-y-1">
               <div
                 data-touch="true"
-                className={`skill-domain-card h-full flex flex-col justify-between rounded-xl border border-shade3/90 bg-shade0/95 backdrop-blur-sm p-6 opacity-0 ${
+                className={`skill-domain-card h-full flex flex-col justify-between rounded-xl border border-shade3/90 bg-shade0/95 dark:bg-shade1/90 backdrop-blur-sm p-6 opacity-0 ${
                   inView ? `animateFadeinUp ${category.delay}` : ''
                 }`}>
                 <div className="mb-5 pb-3.5 border-b border-shade2 flex items-baseline justify-between gap-3">
@@ -46,6 +46,7 @@ export default function Skills() {
                       key={skill.name}
                       name={skill.name}
                       src={skill.src}
+                      darkClass={skill.darkClass}
                     />
                   ))}
                 </div>

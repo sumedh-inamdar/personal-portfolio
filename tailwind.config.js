@@ -1,4 +1,14 @@
+function withOpacity(variableName) {
+  return ({ opacityValue }) => {
+    if (opacityValue !== undefined) {
+      return `rgba(var(${variableName}), ${opacityValue})`;
+    }
+    return `rgb(var(${variableName}))`;
+  };
+}
+
 module.exports = {
+  darkMode: 'class',
   content: ['./src/**/*.{html,js,jsx,ts,tsx}'],
   theme: {
     fontFamily: {
@@ -19,19 +29,19 @@ module.exports = {
         tightest1: '-.1em'
       },
       colors: {
-        shade0: '#f8f9fa',
-        shade0Opaque: 'rgba(248, 249, 250, 0.9)',
-        shade1: '#e9ecef',
-        shade1Opaque: 'rgba(233, 236, 239, 0.5)',
-        shade2: '#dee2e6',
-        shade3: '#ced4da',
-        shade4: '#adb5bd',
-        shade5: '#6c757d',
-        shade6: '#495057',
-        shade7: '#343a40',
-        shade8: '#212529',
-        blue: '#2563eb',
-        blueOpaque: 'rgba(37, 99, 235, 0.5)',
+        shade0: withOpacity('--shade0'),
+        shade0Opaque: 'rgba(var(--shade0), 0.9)',
+        shade1: withOpacity('--shade1'),
+        shade1Opaque: 'rgba(var(--shade1), 0.5)',
+        shade2: withOpacity('--shade2'),
+        shade3: withOpacity('--shade3'),
+        shade4: withOpacity('--shade4'),
+        shade5: withOpacity('--shade5'),
+        shade6: withOpacity('--shade6'),
+        shade7: withOpacity('--shade7'),
+        shade8: withOpacity('--shade8'),
+        blue: withOpacity('--blue'),
+        blueOpaque: 'rgba(var(--blue), 0.5)',
         gold: '#ffc300',
         goldOpaque: 'rgba(255, 195, 0, 0.9)',
         yellow: '#ffd60a',
@@ -52,7 +62,10 @@ module.exports = {
   },
   plugins: [
     function ({ addVariant }) {
-      addVariant('hover', '@media (hover: hover) and (pointer: fine) { &:hover }');
+      addVariant(
+        'hover',
+        '@media (hover: hover) and (pointer: fine) { &:hover }'
+      );
       addVariant(
         'group-hover',
         '@media (hover: hover) and (pointer: fine) { :merge(.group):hover & }'
